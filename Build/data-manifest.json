@@ -1,0 +1,25 @@
+{
+  "files": [
+    "game-data-85fd4a6b7e20-01.bin",
+    "game-data-85fd4a6b7e20-02.bin",
+    "game-data-85fd4a6b7e20-03.bin",
+    "game-data-85fd4a6b7e20-04.bin",
+    "game-data-85fd4a6b7e20-05.bin",
+    "game-data-85fd4a6b7e20-06.bin"
+  ],
+  "compressedBytes": 106018216,
+  "dataBytes": 115544014,
+  "fileSizes": {
+    "game-data-85fd4a6b7e20-01.bin": 20971520,
+    "game-data-85fd4a6b7e20-02.bin": 20971520,
+    "game-data-85fd4a6b7e20-03.bin": 20971520,
+    "game-data-85fd4a6b7e20-04.bin": 20971520,
+    "game-data-85fd4a6b7e20-05.bin": 20971520,
+    "game-data-85fd4a6b7e20-06.bin": 1160616
+  },
+  "runtime": {
+    "loader": "game-95d413ec942c.loader.js",
+    "framework": "game-08eed16cfb74.framework.js",
+    "wasm": "game-35be559c2c5b.wasm"
+  }
+}
