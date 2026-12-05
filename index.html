@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5e2ed">
+  <meta name="description" content="Roommate Simulator · A game by Love Triangle">
+  <title>Roommate Simulator — Love Triangle</title>
+  <link rel="icon" href="assets/love-triangle.png">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="cover" id="cover" aria-label="Love Triangle">
+      <div class="frame" aria-hidden="true"></div>
+      <div class="orbit orbit-left" aria-hidden="true"></div>
+      <div class="orbit orbit-right" aria-hidden="true"></div>
+      <div class="credit">
+        <span class="made">Made by</span>
+        <img src="assets/love-triangle.png" alt="Love Triangle" width="340" height="365">
+      </div>
+      <div class="entry">
+        <button id="enter" class="arrow" type="button" aria-label="进入游戏"><span aria-hidden="true"></span></button>
+        <p>进入游戏</p>
+      </div>
+      <div class="cover-title">Roommate Simulator</div>
+    </section>
+    <section class="player" id="player" aria-label="Roommate Simulator 游戏" inert>
+      <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
+      <button id="fullscreen" class="fullscreen" type="button" hidden>全屏</button>
+      <div class="load" id="load">
+        <div class="load-card">
+          <h1>Roommate Simulator</h1>
+          <p id="status" role="status">正在准备游戏…</p>
+          <progress id="progress" max="100" value="0" aria-label="游戏加载进度"></progress>
+          <button id="retry" type="button" hidden>重新加载</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
