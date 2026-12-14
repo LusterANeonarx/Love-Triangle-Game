@@ -9,6 +9,144 @@
   <link rel="icon" href="assets/love-triangle.png">
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
+
+  <style>
+    .cover .project-info-button {
+      position: absolute;
+      top: max(1rem, env(safe-area-inset-top));
+      right: max(1rem, env(safe-area-inset-right));
+      z-index: 5;
+      padding: .65rem 1rem;
+      border: 1px solid #b98ca8;
+      border-radius: 999px;
+      background: #fff8fc;
+      color: #542c47;
+      font: inherit;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+
+    .cover .project-info-button:hover {
+      background: #f5e2ed;
+    }
+
+    #project-info {
+      box-sizing: border-box;
+      width: min(42rem, calc(100% - 2rem));
+      max-height: 85vh;
+      max-height: 85dvh;
+      padding: clamp(1.25rem, 4vw, 2.25rem);
+      overflow-y: auto;
+      border: 1px solid #dfbed2;
+      border-radius: 1.5rem;
+      background: #fff8fc;
+      color: #402138;
+      box-shadow: 0 1.5rem 4rem #3c193641;
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    #project-info::backdrop {
+      background: #2e182c99;
+      backdrop-filter: blur(5px);
+    }
+
+    .project-info-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .project-team-name {
+      margin: 0;
+      color: #79435f;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    #project-info-title {
+      margin: .3rem 0 0;
+      font: 600 clamp(1.8rem, 5vw, 3rem) / 1.12 Georgia, serif;
+      overflow-wrap: anywhere;
+    }
+
+    .project-info-close {
+      display: grid;
+      flex: none;
+      width: 2.5rem;
+      height: 2.5rem;
+      place-items: center;
+      padding: 0;
+      border: 1px solid #dfbed2;
+      border-radius: 50%;
+      background: #f5e2ed;
+      color: #542c47;
+      font: inherit;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .project-info-section {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e8d2e0;
+    }
+
+    .project-info-section h3 {
+      margin: 0 0 .5rem;
+      color: #79435f;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .project-course p {
+      margin: .2rem 0;
+    }
+
+    .project-members {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+      gap: .65rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project-members li {
+      padding: .75rem;
+      border-radius: .75rem;
+      background: #f5e2ed;
+    }
+
+    .project-members strong,
+    .project-members span {
+      display: block;
+    }
+
+    .project-members span {
+      margin-top: .25rem;
+      color: #62475b;
+      font-size: .85rem;
+    }
+
+    .project-contact a {
+      color: #75345c;
+      text-underline-offset: .18em;
+      overflow-wrap: anywhere;
+    }
+
+    .project-info-button:focus-visible,
+    .project-info-close:focus-visible,
+    .project-contact a:focus-visible {
+      outline: 2px solid #75345c;
+      outline-offset: 3px;
+    }
+  </style>
 </head>
 <body>
   <main>
@@ -16,19 +154,36 @@
       <div class="frame" aria-hidden="true"></div>
       <div class="orbit orbit-left" aria-hidden="true"></div>
       <div class="orbit orbit-right" aria-hidden="true"></div>
+
+      <button
+        class="project-info-button"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="project-info"
+        onclick="document.getElementById('project-info').showModal()"
+      >
+        项目与团队
+      </button>
+
       <div class="credit">
         <span class="made">Made by</span>
         <img src="assets/love-triangle.png" alt="Love Triangle" width="340" height="365">
       </div>
+
       <div class="entry">
-        <button id="enter" class="arrow" type="button" aria-label="进入游戏"><span aria-hidden="true"></span></button>
+        <button id="enter" class="arrow" type="button" aria-label="进入游戏">
+          <span aria-hidden="true"></span>
+        </button>
         <p>进入游戏</p>
       </div>
+
       <div class="cover-title">Roommate Simulator</div>
     </section>
+
     <section class="player" id="player" aria-label="Roommate Simulator 游戏" inert>
       <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
       <button id="fullscreen" class="fullscreen" type="button" hidden>全屏</button>
+
       <div class="load" id="load">
         <div class="load-card">
           <h1>Roommate Simulator</h1>
@@ -39,5 +194,51 @@
       </div>
     </section>
   </main>
+
+  <dialog id="project-info" aria-labelledby="project-info-title" lang="en">
+    <div class="project-info-header">
+      <div>
+        <p class="project-team-name">Love Triangle</p>
+        <h2 id="project-info-title">Roommate Simulator</h2>
+      </div>
+
+      <form method="dialog">
+        <button class="project-info-close" type="submit" aria-label="Close project information" autofocus>
+          ×
+        </button>
+      </form>
+    </div>
+
+    <section class="project-info-section project-course" aria-labelledby="project-course-title">
+      <h3 id="project-course-title">Course</h3>
+      <p><strong>CSS5190 · Game Your Psychology: AI, Creativity &amp; Mental Health</strong></p>
+      <p>Instructor: Sahba Zojaji</p>
+      <p>The Chinese University of Hong Kong, Shenzhen</p>
+    </section>
+
+    <section class="project-info-section" aria-labelledby="project-members-title">
+      <h3 id="project-members-title">Team members</h3>
+      <ul class="project-members">
+        <li>
+          <strong>Gong Zirui</strong>
+          <span>Narrative writing, website development, and game programming</span>
+        </li>
+        <li>
+          <strong>Shi Shang</strong>
+          <span>Gameplay design, game balancing, and learning-outcome evaluation</span>
+        </li>
+        <li>
+          <strong>Guo Qipeng</strong>
+          <span>Game art, data analysis, and story structure</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="project-info-section project-contact" aria-labelledby="project-contact-title">
+      <h3 id="project-contact-title">Project contact</h3>
+      <a href="mailto:122090131@link.cuhk.edu.cn">122090131@link.cuhk.edu.cn</a>
+      <span> · Gong Zirui</span>
+    </section>
+  </dialog>
 </body>
 </html>
